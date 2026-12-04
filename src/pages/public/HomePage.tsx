@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Phone, Search, Shield, Sparkles, Wifi } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
+import { cn } from '../../lib/cn'
 import { PropertyCard } from '../../components/property/PropertyCard'
 import { PlaceActions } from '../../components/property/PlaceActions'
 import { LazyPlaceMap as PlaceMap } from '../../components/property/LazyPlaceMap'
@@ -14,6 +15,8 @@ import { Live } from '../../components/i18n/Live'
 import { imperialPlace } from '../../lib/place'
 import { SITE_DESCRIPTION, SITE_ORIGIN, lodgingJsonLd } from '../../lib/seo'
 import { demoHousingSheet } from '../../lib/housingSheet'
+import { SeasonHeroDecor, SeasonOrnament } from '../../components/season/SeasonHero'
+import { useSeasonHero } from '../../hooks/useSeasonHero'
 
 const bundledHero = `${import.meta.env.BASE_URL}hero-accueil.jpg?v=2`
 
@@ -48,6 +51,8 @@ export function HomePage() {
     }
   }, [config, hero])
   const place = imperialPlace(config)
+  const seasonal = useSeasonHero()
+  const headline = seasonal?.title ?? t('home.placeLine')
 
   const pillars = [
     { icon: Shield, title: t('footer.security'), text: t('footer.securityD') },
@@ -84,14 +89,15 @@ export function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1f1d1a]/75 via-[#1f1d1a]/10 to-transparent" />
           </div>
+          <SeasonHeroDecor />
           <div className="relative z-10 flex min-h-[calc(100svh-17rem)] flex-col justify-end p-5 pb-24 md:min-h-[calc(100svh-8rem)] md:p-12 md:pb-32">
             <div className="max-w-3xl">
               <p className="ih-fade-up ih-delay-1 mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-md">
                 <span className="ih-live-dot" aria-hidden />
-                {t('hero.kicker')}
+                {seasonal?.label ?? t('hero.kicker')}
               </p>
-              <h1 className="ih-no-anim font-display text-[2.25rem] leading-[1.04] sm:text-[2.6rem] font-medium text-white md:text-7xl" aria-label={t('home.placeLine')}>
-                {t('home.placeLine')
+              <h1 className={cn('ih-no-anim font-display font-medium text-white', seasonal ? 'text-[1.85rem] sm:text-[2.3rem] md:max-w-[85%] md:text-6xl' : 'text-[2.25rem] sm:text-[2.6rem] md:text-7xl', 'leading-[1.04]')} aria-label={headline} key={headline}>
+                {headline
                   .split(' ')
                   .map((word, index) => (
                     <span key={`${word}-${index}`} className="ih-hero-word" style={{ ['--ih-w' as string]: index }} aria-hidden>
@@ -99,7 +105,13 @@ export function HomePage() {
                     </span>
                   ))}
               </h1>
-              <p className="ih-fade-up ih-delay-4 mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 md:text-lg">{t('hero.subtitle')}</p>
+              <p className="ih-fade-up ih-delay-4 mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 md:text-lg">{seasonal?.text ?? t('hero.subtitle')}</p>
+              {seasonal ? (
+                <Button to="/properties" className="ih-season-cta ih-fade-up ih-delay-5 mt-6">
+                  {seasonal.cta}
+                  <ArrowRight className="h-4 w-4 rtl:scale-x-[-1]" />
+                </Button>
+              ) : null}
             </div>
           </div>
         </div>
@@ -237,6 +249,7 @@ export function HomePage() {
         <div className="ih-sd-widen relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-[var(--page-alt)] px-6 py-14 text-center md:py-20">
           <div className="ih-orb ih-orb-a" aria-hidden />
           <div className="ih-orb ih-orb-b" aria-hidden />
+          <SeasonOrnament />
           <p className="relative font-display text-lg text-accent italic md:text-xl">{t('hero.tagline')}</p>
           <h2 className="relative mx-auto mt-3 max-w-2xl text-3xl md:text-5xl">{t('home.ritualTitle')}</h2>
           <p className="relative mx-auto mt-4 max-w-xl text-base leading-relaxed theme-muted">{t('home.ritualBody')}</p>

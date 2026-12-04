@@ -1013,6 +1013,23 @@ const pack = {
       ],
     },
   },
+  season: {
+    mode: "Tema de temporada",
+    on: "Activado",
+    off: "Desactivado",
+    hint: "Cambia con cada temporada y evento",
+    cta: "Descubra su residencia ideal",
+    christmas: { label: "Edición de Navidad", title: "Viva la magia de la Navidad con Imperial Home", text: "Celebre la temporada de calidez, confort y momentos inolvidables en espacios excepcionales." },
+    newyear: { label: "Año Nuevo", title: "Reciba el Año Nuevo con estilo", text: "Empiece el año en una residencia elegante, con cada detalle listo para sus celebraciones." },
+    valentine: { label: "San Valentín", title: "Una escapada romántica en Imperial Home", text: "Comparta una estancia íntima para dos, pensada para el confort y los momentos inolvidables." },
+    womensday: { label: "Día de la Mujer", title: "Imperial Home celebra a las mujeres", text: "Regálese, o regale a alguien especial, una estancia de descanso, cuidado y elegancia." },
+    easter: { label: "Pascua", title: "Una Pascua tranquila en Imperial Home", text: "Reúna a sus seres queridos en una residencia serena y refinada para Pascua." },
+    nationalday: { label: "Fiesta nacional", title: "Celebre el 20 de mayo con Imperial Home", text: "Viva la fiesta nacional en Douala desde una residencia cómoda y totalmente amueblada." },
+    summer: { label: "Vacaciones de verano", title: "Sus vacaciones de verano en Imperial Home", text: "Largos días de sol, una residencia como en casa y todo el confort para las vacaciones." },
+    winter: { label: "Invierno" },
+    spring: { label: "Primavera" },
+    autumn: { label: "Otoño" },
+  },
 } as Messages
 
 export default pack

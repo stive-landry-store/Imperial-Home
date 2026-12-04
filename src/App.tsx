@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { HelmetProvider } from 'react-helmet-async'
 import { AuthProvider } from './hooks/useAuth'
 import { ThemeProvider } from './hooks/useTheme'
+import { SeasonProvider } from './hooks/useSeason'
 import { AppRouter } from './app/router'
 import { BrandIntro } from './components/brand/BrandIntro'
 import { LanguageDock } from './components/layout/LanguageDock'
@@ -24,18 +25,20 @@ export default function App() {
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider>
-          <AuthProvider>
-            <AppLock />
-            <OfflineCache />
-            <ReferralTracker />
-            <OfflinePrefetch />
-            <TypingState />
-            <ViewportVars />
-            <LiveDataSync />
-            <BrandIntro />
-            <AppRouter />
-            <LanguageDock />
-          </AuthProvider>
+          <SeasonProvider>
+            <AuthProvider>
+              <AppLock />
+              <OfflineCache />
+              <ReferralTracker />
+              <OfflinePrefetch />
+              <TypingState />
+              <ViewportVars />
+              <LiveDataSync />
+              <BrandIntro />
+              <AppRouter />
+              <LanguageDock />
+            </AuthProvider>
+          </SeasonProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </HelmetProvider>

@@ -5,7 +5,7 @@
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
       "warn",
-      { "allowConstantExport": true, "allowExportNames": ["useAuth", "useTheme", "useLiveTranslation", "useMapMode", "readScan"] }
+      { "allowConstantExport": true, "allowExportNames": ["useAuth", "useTheme", "useLiveTranslation", "useMapMode", "readScan", "useSeason"] }
     ]
   },
   "ignorePatterns": ["dist", "e2e", "playwright-report"]

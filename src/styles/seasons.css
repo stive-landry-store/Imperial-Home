@@ -1,0 +1,275 @@
+/*
+ * Imperial Home — seasonal themes.
+ * Everything here hangs on html[data-season]: when the visitor turns themes off the attribute is
+ * removed and the site returns exactly to its usual look.
+ */
+
+/* ---------------------------------------------------------------- palettes */
+html[data-season] {
+  --season-a: #0f3d2e;
+  --season-b: #6d1a2a;
+  --season-gold: #c9a35d;
+  --season-cream: #fbf7ee;
+  --season-champagne: #efe1c0;
+  --season-tint: linear-gradient(180deg, rgba(15, 61, 46, 0.32), transparent 45%, rgba(109, 26, 42, 0.28));
+}
+html[data-season='christmas'] {
+  --season-a: #0f3d2e;
+  --season-b: #6d1a2a;
+}
+html[data-season='newyear'] {
+  --season-a: #14130f;
+  --season-b: #a27b36;
+  --season-tint: radial-gradient(ellipse at 50% 0%, rgba(216, 184, 120, 0.35), transparent 60%), linear-gradient(180deg, rgba(10, 10, 8, 0.25), transparent 50%);
+}
+html[data-season='valentine'] {
+  --season-a: #6d1a2a;
+  --season-b: #b0263e;
+  --season-tint: linear-gradient(180deg, rgba(109, 26, 42, 0.32), transparent 55%);
+}
+html[data-season='womensday'],
+html[data-season='spring'] {
+  --season-a: #7a3d5a;
+  --season-b: #c97a8f;
+  --season-tint: linear-gradient(180deg, rgba(201, 122, 143, 0.25), transparent 55%);
+}
+html[data-season='easter'] {
+  --season-a: #4f6b3a;
+  --season-b: #c9a35d;
+  --season-tint: linear-gradient(180deg, rgba(79, 107, 58, 0.25), transparent 55%);
+}
+html[data-season='nationalday'] {
+  --season-a: #00664f;
+  --season-b: #b3101f;
+  --season-tint: linear-gradient(90deg, rgba(0, 122, 94, 0.28), transparent 30%, transparent 70%, rgba(206, 17, 38, 0.22));
+}
+html[data-season='summer'] {
+  --season-a: #a2672a;
+  --season-b: #d8a24a;
+  --season-tint: radial-gradient(ellipse at 85% 0%, rgba(255, 214, 140, 0.4), transparent 55%);
+}
+html[data-season='autumn'] {
+  --season-a: #7a4120;
+  --season-b: #b5702f;
+  --season-tint: linear-gradient(180deg, rgba(122, 65, 32, 0.25), transparent 55%);
+}
+html[data-season='winter'] {
+  --season-a: #2b3c52;
+  --season-b: #8ea2bd;
+  --season-tint: linear-gradient(180deg, rgba(43, 60, 82, 0.25), transparent 55%);
+}
+
+/* Christmas warms the whole page a little: champagne in light mode, deep evergreen in dark mode. */
+html.theme-light[data-season='christmas'] {
+  --page-alt: #f8f3e8;
+  --accent-soft: #f4ecdc;
+}
+html.theme-dark[data-season='christmas'] {
+  --page: #101512;
+  --page-alt: #151c18;
+  --card-bg: #18201b;
+  --panel: #1a221d;
+  --header-solid: rgba(16, 21, 18, 0.8);
+  --tabbar-solid: rgba(16, 21, 18, 0.9);
+}
+
+/* Smooth hand-over between the normal and seasonal looks (only while switching). */
+html.ih-season-switching,
+html.ih-season-switching body,
+html.ih-season-switching .theme-page,
+html.ih-season-switching .theme-card,
+html.ih-season-switching header {
+  transition: background-color 0.8s ease, color 0.8s ease, border-color 0.8s ease;
+}
+
+/* ---------------------------------------------------------------- particles */
+.ih-season-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  animation: ih-season-in 1.2s ease forwards;
+  transition: opacity 0.7s ease;
+}
+.ih-season-canvas.is-leaving {
+  animation: none;
+  opacity: 0;
+}
+@keyframes ih-season-in {
+  to { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------- lights */
+.ih-lights {
+  overflow: visible;
+}
+.ih-bulb {
+  animation: ih-twinkle 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--ih-b, 0) * -0.4s);
+}
+@keyframes ih-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.ih-header-garland {
+  z-index: 1;
+  animation: ih-season-in 1s ease both;
+}
+.ih-tree-star {
+  transform-origin: 100px 26px;
+  animation: ih-star 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(244, 228, 184, 0.9));
+}
+@keyframes ih-star {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.12) rotate(8deg); }
+}
+
+/* ---------------------------------------------------------------- hero */
+.ih-season-tint {
+  background: var(--season-tint);
+  animation: ih-season-in 1.2s ease both;
+}
+.ih-hero-tree {
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+  animation: ih-tree-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both, ih-float 7s ease-in-out 1.8s infinite;
+}
+@keyframes ih-tree-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ih-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+.ih-season-cta.ih-btn-primary {
+  box-shadow: 0 0 0 1px rgba(244, 228, 184, 0.45), 0 14px 34px -12px rgba(201, 163, 93, 0.7);
+}
+html[data-season='christmas'] .ih-hero h1 {
+  text-shadow: 0 2px 24px rgba(15, 61, 46, 0.45);
+}
+
+/* ---------------------------------------------------------------- property cards */
+.ih-season-badge {
+  color: var(--season-cream);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--season-a) 92%, transparent), color-mix(in srgb, var(--season-b) 88%, transparent));
+  border: 1px solid rgba(244, 228, 184, 0.45);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  animation: ih-season-in 0.8s ease both;
+}
+html[data-season='christmas'] .ih-card {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--season-gold) 35%, transparent), var(--shadow-soft);
+}
+html[data-season='christmas'] .ih-card .ih-card-go {
+  background: color-mix(in srgb, var(--season-a) 12%, var(--accent-soft));
+}
+
+/* ---------------------------------------------------------------- ornaments */
+.ih-season-ornament {
+  animation: ih-tree-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both, ih-float 8s ease-in-out 1.2s infinite;
+}
+.ih-wreath {
+  filter: drop-shadow(0 10px 18px rgba(15, 61, 46, 0.25));
+}
+
+/* ---------------------------------------------------------------- logo hat */
+.ih-hat-frame {
+  line-height: 0;
+}
+.ih-hat {
+  position: absolute;
+  top: 0;
+  left: 6%;
+  width: 52%;
+  height: auto;
+  margin-top: -32%;
+  transform: rotate(-14deg);
+  transform-origin: 50% 90%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+  animation: ih-hat-drop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes ih-hat-drop {
+  from { opacity: 0; transform: translateY(-40%) rotate(-30deg); }
+  to { opacity: 1; transform: rotate(-14deg); }
+}
+
+/* ---------------------------------------------------------------- switches */
+.ih-season-switch.is-on {
+  color: var(--season-cream);
+  background: linear-gradient(135deg, var(--season-a), var(--season-b));
+  border-color: color-mix(in srgb, var(--season-gold) 55%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--season-gold) 18%, transparent);
+}
+.ih-season-setting-icon {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+html[data-season] .ih-season-setting-icon {
+  color: var(--season-cream);
+  background: linear-gradient(135deg, var(--season-a), var(--season-b));
+}
+.ih-toggle {
+  background: color-mix(in srgb, var(--page-fg) 18%, transparent);
+  transition: background-color 0.3s ease;
+}
+.ih-toggle.is-on {
+  background: var(--accent-strong);
+}
+.ih-toggle-knob {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ih-toggle.is-on .ih-toggle-knob {
+  transform: translateX(1.25rem);
+}
+[dir='rtl'] .ih-toggle.is-on .ih-toggle-knob {
+  transform: translateX(-1.25rem);
+}
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ih-bulb,
+  .ih-tree-star,
+  .ih-hero-tree,
+  .ih-season-ornament,
+  .ih-hat,
+  .ih-season-tint,
+  .ih-header-garland,
+  .ih-season-badge {
+    animation: none !important;
+  }
+  .ih-hat {
+    transform: rotate(-14deg);
+  }
+  html.ih-season-switching,
+  html.ih-season-switching * {
+    transition: none !important;
+  }
+}
+
+/* The header logo tilts on hover: tilt the whole frame so the hat moves with the monogram. */
+@media (hover: hover) {
+  header.ih-header a .ih-hat-frame {
+    transition: transform var(--ih-dur-md) var(--ih-ease-spring);
+  }
+  header.ih-header a:hover .ih-hat-frame {
+    transform: rotate(-6deg) scale(1.06);
+  }
+  header.ih-header a:hover .ih-hat-frame img {
+    transform: none;
+  }
+}
+
+@media print {
+  .ih-season-canvas,
+  .ih-season-hero,
+  .ih-header-garland,
+  .ih-season-badge,
+  .ih-hat {
+    display: none !important;
+  }
+}

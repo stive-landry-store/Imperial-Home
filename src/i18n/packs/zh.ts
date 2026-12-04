@@ -1013,6 +1013,23 @@ const pack = {
       ],
     },
   },
+  season: {
+    mode: "季节主题",
+    on: "开启",
+    off: "关闭",
+    hint: "随季节和节日变换",
+    cta: "发现您的理想居所",
+    christmas: { label: "圣诞特别版", title: "与 Imperial Home 共享圣诞的魔力", text: "在非凡的居所中，庆祝这个温暖、舒适、难忘的季节。" },
+    newyear: { label: "新年", title: "优雅迎接新年", text: "在精致的居所开启新的一年，每个细节都为您的庆祝准备就绪。" },
+    valentine: { label: "情人节", title: "Imperial Home 的浪漫之旅", text: "与爱人共享私密的两人时光，舒适而难忘。" },
+    womensday: { label: "妇女节", title: "Imperial Home 致敬女性", text: "为自己或特别的人送上一段休憩、呵护与优雅的旅程。" },
+    easter: { label: "复活节", title: "在 Imperial Home 度过宁静的复活节", text: "在安静雅致的居所与家人朋友共度复活节假期。" },
+    nationalday: { label: "国庆日", title: "与 Imperial Home 共庆 5 月 20 日", text: "在杜阿拉舒适、全套家具的居所中体验国庆庆典。" },
+    summer: { label: "暑假", title: "在 Imperial Home 度过暑假", text: "漫长的晴朗日子，宾至如归的居所，假期所需的一切舒适。" },
+    winter: { label: "冬季" },
+    spring: { label: "春季" },
+    autumn: { label: "秋季" },
+  },
 } as Messages
 
 export default pack

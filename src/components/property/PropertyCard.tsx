@@ -10,6 +10,7 @@ import { OptimizedImage } from '../ui/OptimizedImage'
 import { StayActions } from './StayActions'
 import { useQuery } from '@tanstack/react-query'
 import { fetchRatings } from '../../lib/guest'
+import { SeasonBadge } from '../season/SeasonHero'
 
 export function PropertyCard({
   property,
@@ -32,6 +33,7 @@ export function PropertyCard({
   return (
     <article className="ih-card theme-card relative flex h-full w-full flex-col overflow-hidden">
       <StayActions propertyId={property.id} heart />
+      <SeasonBadge />
       <Link to={`/properties/${encodeURIComponent(property.slug)}${query}`} className="flex h-full flex-col">
         <div className="ih-card-media aspect-[4/3] shrink-0 overflow-hidden bg-accent-soft">
           {image ? (

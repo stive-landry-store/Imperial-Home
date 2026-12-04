@@ -4,6 +4,7 @@
 @import "./styles/admin.css";
 @import "./styles/settings.css";
 @import "./styles/effects.css";
+@import "./styles/seasons.css";
 
 @theme {
   --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;

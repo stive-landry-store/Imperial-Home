@@ -1,3 +1,6 @@
+import { useSeason } from '../../hooks/useSeason'
+import { SantaHat } from '../season/Decor'
+
 type Props = {
   className?: string
   markClassName?: string
@@ -64,9 +67,13 @@ export function ImperialWordmark({ light = false, compact = false }: { light?: b
 }
 
 export function ImperialLogo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
+  const { season } = useSeason()
   return (
     <div className="flex items-center gap-3">
-      <ImperialMark className={compact ? 'h-12 w-auto' : 'h-14 w-auto'} />
+      <span className="ih-hat-frame relative inline-block shrink-0">
+        <ImperialMark className={compact ? 'h-12 w-auto' : 'h-14 w-auto'} />
+        {season?.id === 'christmas' ? <SantaHat /> : null}
+      </span>
       <div>
         <ImperialWordmark light={light} compact={compact} />
         {!compact ? (

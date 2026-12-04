@@ -30,6 +30,7 @@ import { useTheme } from '../../hooks/useTheme'
 import { VerifiedBadge } from '../ui/VerifiedBadge'
 import { SocialLinks } from './SocialLinks'
 import { AppFeatures } from './AppFeatures'
+import { SeasonSetting } from '../season/SeasonSwitch'
 
 export function SettingsMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, i18n } = useTranslation()
@@ -130,6 +131,10 @@ export function SettingsMenu({ open, onClose }: { open: boolean; onClose: () => 
                 {mode === 'light' ? t('common.lightMode') : t('common.darkMode')}
               </button>
             ))}
+          </div>
+
+          <div className="mt-2">
+            <SeasonSetting />
           </div>
 
           <p className="ih-set-title">{t('common.language')}</p>

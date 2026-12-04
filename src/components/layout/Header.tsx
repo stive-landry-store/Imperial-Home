@@ -10,6 +10,8 @@ import { ImperialLogo } from '../brand/Logo'
 import { NotificationBell } from './NotificationBell'
 import { ThemeSwitch } from './ThemeSwitch'
 import { SettingsMenu } from './SettingsMenu'
+import { SeasonSwitch } from '../season/SeasonSwitch'
+import { HeaderGarland } from '../season/SeasonHero'
 
 function subscribeTitle(onChange: () => void) {
   const observer = new MutationObserver(onChange)
@@ -87,6 +89,7 @@ export function Header() {
         </div>
         <div className="flex items-center gap-1 lg:hidden">
           <NotificationBell />
+          <SeasonSwitch />
           <ThemeSwitch compact />
         </div>
         <nav className="hidden min-w-0 items-center justify-end gap-4 overflow-x-auto text-sm lg:flex">
@@ -123,9 +126,11 @@ export function Header() {
         </nav>
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <NotificationBell />
+          <SeasonSwitch />
           <ThemeSwitch />
         </div>
       </div>
+      <HeaderGarland />
       <SettingsMenu open={open} onClose={() => setOpen(false)} />
     </header>
   )
