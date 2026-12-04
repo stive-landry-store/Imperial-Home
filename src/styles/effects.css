@@ -487,3 +487,49 @@ html.ih-thread-open .ih-top {
     break-inside: avoid;
   }
 }
+
+/* ------------------------------------------------------------ static layout */
+/*
+ * Text and photos stay still: no zoom, parallax or scaling with the scroll, no looping drift.
+ * (Moving layers under text made it shimmer on phones.) Entrance fades still play once.
+ */
+.ih-hero-frame {
+  animation: ih-frame-open 1.3s var(--ih-ease-out) both !important;
+  animation-timeline: auto !important;
+  scale: none !important;
+}
+.ih-hero-parallax,
+.ih-hero-media,
+.ih-hero-frame .ih-hero-media {
+  transform: none !important;
+  animation: none !important;
+}
+.ih-marquee,
+.ih-sd-tilt,
+.ih-sd-widen,
+.ih-sd-rise,
+.ih-sd-drift,
+.ih-card-media > img,
+.ih-card-media picture img,
+.ih-footer .ih-pillar,
+.ih-float,
+.ih-fab-bot svg,
+.ih-privacy-shield svg {
+  animation: none !important;
+  translate: none !important;
+  scale: none !important;
+  clip-path: none !important;
+  opacity: 1;
+}
+.ih-marquee {
+  transform: none !important;
+}
+/* Hero text is drawn once, in place: no per-word animation layers that can shimmer. */
+.ih-hero-word,
+.ih-hero .ih-fade-up,
+.ih-hero h1 {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}

@@ -106,26 +106,12 @@ html.ih-season-switching header {
 .ih-lights {
   overflow: visible;
 }
-.ih-bulb {
-  animation: ih-twinkle 2.8s ease-in-out infinite;
-  animation-delay: calc(var(--ih-b, 0) * -0.4s);
-}
-@keyframes ih-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
 .ih-header-garland {
   z-index: 1;
   animation: ih-season-in 1s ease both;
 }
 .ih-tree-star {
-  transform-origin: 100px 26px;
-  animation: ih-star 3.6s ease-in-out infinite;
   filter: drop-shadow(0 0 6px rgba(244, 228, 184, 0.9));
-}
-@keyframes ih-star {
-  0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.12) rotate(8deg); }
 }
 
 /* ---------------------------------------------------------------- hero */
@@ -135,15 +121,11 @@ html.ih-season-switching header {
 }
 .ih-hero-tree {
   filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
-  animation: ih-tree-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both, ih-float 7s ease-in-out 1.8s infinite;
+  animation: ih-tree-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 }
 @keyframes ih-tree-in {
   from { opacity: 0; transform: translateY(24px) scale(0.94); }
   to { opacity: 1; transform: none; }
-}
-@keyframes ih-float {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -6px; }
 }
 .ih-season-cta.ih-btn-primary {
   box-shadow: 0 0 0 1px rgba(244, 228, 184, 0.45), 0 14px 34px -12px rgba(201, 163, 93, 0.7);
@@ -170,7 +152,7 @@ html[data-season='christmas'] .ih-card .ih-card-go {
 
 /* ---------------------------------------------------------------- ornaments */
 .ih-season-ornament {
-  animation: ih-tree-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both, ih-float 8s ease-in-out 1.2s infinite;
+  animation: ih-season-in 1s ease both;
 }
 .ih-wreath {
   filter: drop-shadow(0 10px 18px rgba(15, 61, 46, 0.25));
@@ -232,8 +214,6 @@ html[data-season] .ih-season-setting-icon {
 
 /* ---------------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .ih-bulb,
-  .ih-tree-star,
   .ih-hero-tree,
   .ih-season-ornament,
   .ih-hat,
@@ -290,13 +270,6 @@ footer .ih-hat {
   filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3));
   animation: ih-season-in 1.4s ease 0.4s both;
 }
-.ih-bauble {
-  animation: ih-swing 5.5s ease-in-out infinite;
-}
-@keyframes ih-swing {
-  0%, 100% { transform: rotate(3deg); }
-  50% { transform: rotate(-3deg); }
-}
 
 /* Seasonal hero label: gold hairline and deep seasonal glass. */
 html[data-season] .ih-hero-kicker {
@@ -335,7 +308,6 @@ html[data-season='christmas'] .ih-hero-frame {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ih-bauble,
   .ih-baubles {
     animation: none !important;
   }
