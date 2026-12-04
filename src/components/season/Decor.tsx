@@ -37,20 +37,69 @@ export function SantaHat({ className = '' }: { className?: string }) {
   )
 }
 
-/** A string of warm lights; the bulbs twinkle one after another. */
-export function LightString({ className = '', count = 14, sag = 14 }: { className?: string; count?: number; sag?: number }) {
-  const bulbs = Array.from({ length: count }, (_, i) => {
-    const t = (i + 0.5) / count
-    return { x: t * 400, y: 6 + 4 * sag * t * (1 - t) }
-  })
-  const tones = ['#f4e4b8', '#c9a35d', '#fffaf0', '#b3243a', '#2f7a57']
+/**
+ * Scalloped garland of glass bulbs for the header. Drawn once at a fixed height and cropped
+ * to the screen width, so bulbs keep their shape on every device.
+ */
+export function Garland({ className = '' }: { className?: string }) {
+  const span = 96
+  const swags = 26
+  const tones = ['#f4e4b8', '#b3243a', '#2f7a57', '#fffaf0', '#c9a35d']
+  let d = 'M0 3'
+  const bulbs: { x: number; y: number; c: string }[] = []
+  for (let i = 0; i < swags; i += 1) {
+    const x0 = i * span
+    d += ` Q${x0 + span / 2} 17 ${x0 + span} 3`
+    bulbs.push({ x: x0 + span * 0.25, y: 9.2, c: tones[(i * 2) % tones.length] })
+    bulbs.push({ x: x0 + span * 0.5, y: 10.5, c: tones[(i * 2 + 1) % tones.length] })
+    bulbs.push({ x: x0 + span * 0.75, y: 9.2, c: tones[(i * 2 + 3) % tones.length] })
+  }
   return (
-    <svg viewBox={`0 0 400 ${12 + sag + 10}`} preserveAspectRatio="none" className={`ih-lights ${className}`} aria-hidden focusable="false">
-      <path d={`M0 6 Q200 ${6 + sag * 2} 400 6`} stroke="#3a2d17" strokeOpacity="0.55" strokeWidth="1.2" fill="none" vectorEffect="non-scaling-stroke" />
+    <svg viewBox={`0 0 ${span * swags} 26`} preserveAspectRatio="xMidYMin slice" className={`ih-lights ${className}`} aria-hidden focusable="false">
+      <path d={d} stroke="#4a3a1e" strokeOpacity="0.55" strokeWidth="1" fill="none" />
       {bulbs.map((b, i) => (
-        <g key={i} className="ih-bulb" style={{ ['--ih-b' as string]: i % 7 }}>
-          <circle cx={b.x} cy={b.y + 5} r="6" fill={tones[i % tones.length]} opacity="0.28" />
-          <ellipse cx={b.x} cy={b.y + 5} rx="2.6" ry="3.6" fill={tones[i % tones.length]} />
+        <g key={i} className="ih-bulb" style={{ ['--ih-b' as string]: i % 9 }}>
+          <circle cx={b.x} cy={b.y + 6} r="7" fill={b.c} opacity="0.22" />
+          <rect x={b.x - 1.4} y={b.y} width="2.8" height="2.4" rx="0.6" fill="#8a6729" />
+          <ellipse cx={b.x} cy={b.y + 6.2} rx="2.9" ry="4" fill={b.c} />
+          <ellipse cx={b.x - 0.9} cy={b.y + 4.8} rx="0.8" ry="1.3" fill="#fff" opacity="0.7" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+/** Glass baubles hanging from gold threads, swinging slowly. */
+export function Baubles({ className = '' }: { className?: string }) {
+  const id = useId().replace(/:/g, '')
+  const items = [
+    { x: 30, len: 46, r: 15, a: '#f4e4b8', b: '#a27b36', delay: 0 },
+    { x: 78, len: 92, r: 21, a: '#c0283c', b: '#5e0f1c', delay: -1.6 },
+    { x: 126, len: 30, r: 12, a: '#2f7a57', b: '#0c2e22', delay: -0.8 },
+  ]
+  return (
+    <svg viewBox="0 0 150 140" className={`ih-baubles ${className}`} aria-hidden focusable="false">
+      <defs>
+        {items.map((item, i) => (
+          <radialGradient key={i} id={`${id}b${i}`} cx="35%" cy="30%" r="75%">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.9" />
+            <stop offset="0.18" stopColor={item.a} />
+            <stop offset="1" stopColor={item.b} />
+          </radialGradient>
+        ))}
+      </defs>
+      {items.map((item, i) => (
+        <g key={i} className="ih-bauble" style={{ transformOrigin: `${item.x}px 0px`, animationDelay: `${item.delay}s` }}>
+          <line x1={item.x} y1="0" x2={item.x} y2={item.len} stroke="#d8b878" strokeWidth="0.9" />
+          <rect x={item.x - 3.5} y={item.len - 1} width="7" height="5" rx="1.2" fill="#c9a35d" />
+          <circle cx={item.x} cy={item.len + 4 + item.r} r={item.r} fill={`url(#${id}b${i})`} />
+          <path
+            d={`M${item.x - item.r * 0.85} ${item.len + 4 + item.r} q${item.r * 0.85} ${item.r * 0.35} ${item.r * 1.7} 0`}
+            stroke="#f4e4b8"
+            strokeOpacity="0.55"
+            strokeWidth="1"
+            fill="none"
+          />
         </g>
       ))}
     </svg>

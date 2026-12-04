@@ -3,6 +3,7 @@ import { Fingerprint } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../hooks/useAuth'
 import { disableLock, lockEnabled, unlock } from '../lib/appLock'
+import { ImperialMark } from './brand/Logo'
 
 const AWAY_MS = 30_000
 
@@ -49,7 +50,7 @@ export function AppLock() {
 
   return (
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-panel p-6 text-center text-panel-fg">
-      <img src={`${import.meta.env.BASE_URL}brand/imperial-monogram.png`} alt="" className="h-28 w-auto" />
+      <ImperialMark className="h-28 w-auto" />
       <p className="font-display text-xl tracking-[0.2em] text-accent uppercase">Imperial Home</p>
       <button
         type="button"

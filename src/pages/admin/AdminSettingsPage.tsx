@@ -12,6 +12,7 @@ import { uploadSiteImage } from '../../lib/siteAssets'
 import { useAuth } from '../../hooks/useAuth'
 import { Loader } from '../../components/ui/Loader'
 import { StayExtrasEditor } from '../../components/admin/StayExtrasEditor'
+import { SeasonControl } from '../../components/admin/SeasonControl'
 import { Check, ImageIcon, KeyRound, MapPin, Phone, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 
@@ -354,6 +355,7 @@ export function AdminSettingsPage() {
           </Button>
         </div>
       </form>
+      {profile?.role === 'super_admin' && isSupabaseConfigured() ? <SeasonControl /> : null}
       {canSave ? <StayExtrasEditor /> : null}
     </div>
   )

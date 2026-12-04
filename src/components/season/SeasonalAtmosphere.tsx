@@ -36,7 +36,7 @@ const PALETTES: Record<Particle, string[]> = {
 
 const GOLD = '216,184,120'
 /** White snow disappears on the white theme: there it falls as frosted silver and champagne. */
-const LIGHT_SNOW = ['176,190,212', '205,186,146', '196,206,222']
+const LIGHT_SNOW = ['184,150,92', '160,176,200', '201,170,112']
 
 function make(width: number, height: number, season: Season, spark: boolean, anywhere: boolean, light: boolean): Flake {
   const palette = light && (season.particle === 'snow' || season.particle === 'motes') ? LIGHT_SNOW : PALETTES[season.particle]
@@ -71,6 +71,34 @@ function draw(ctx: CanvasRenderingContext2D, f: Flake, kind: Particle, twinkle: 
     ctx.beginPath()
     ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2)
     ctx.fill()
+    return
+  }
+  if (kind === 'snow' && f.r > 2.3) {
+    // Larger flakes are drawn as six-armed crystals that turn slowly.
+    const arm = f.r * 2.2
+    ctx.save()
+    ctx.translate(f.x, f.y)
+    ctx.rotate(f.angle)
+    ctx.strokeStyle = `rgba(${f.color},0.9)`
+    ctx.lineWidth = 1
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    for (let k = 0; k < 6; k += 1) {
+      const a = (k * Math.PI) / 3
+      const cx = Math.cos(a)
+      const cy = Math.sin(a)
+      ctx.moveTo(0, 0)
+      ctx.lineTo(cx * arm, cy * arm)
+      const bx = cx * arm * 0.55
+      const by = cy * arm * 0.55
+      const side = arm * 0.32
+      ctx.moveTo(bx, by)
+      ctx.lineTo(bx + Math.cos(a + 0.7) * side, by + Math.sin(a + 0.7) * side)
+      ctx.moveTo(bx, by)
+      ctx.lineTo(bx + Math.cos(a - 0.7) * side, by + Math.sin(a - 0.7) * side)
+    }
+    ctx.stroke()
+    ctx.restore()
     return
   }
   if (kind === 'snow' || kind === 'motes') {

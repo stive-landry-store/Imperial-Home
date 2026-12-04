@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useSeason } from '../../hooks/useSeason'
-import { ChristmasTree, LightString, SeasonGlyph, Wreath } from './Decor'
+import { Baubles, ChristmasTree, Garland, SeasonGlyph, Wreath } from './Decor'
 
 /** Decorations layered over the hero photo: tint, garland and, at Christmas, the tree. */
 export function SeasonHeroDecor() {
@@ -10,6 +10,7 @@ export function SeasonHeroDecor() {
   return (
     <div className="ih-season-hero pointer-events-none absolute inset-0 z-[5]" aria-hidden>
       <div className="ih-season-tint absolute inset-0" />
+      {christmas ? <Baubles className="absolute end-2 top-0 h-24 w-auto md:end-[30%] md:h-36" /> : null}
       {christmas ? <ChristmasTree className="ih-hero-tree absolute end-10 bottom-28 hidden h-64 w-auto md:block lg:h-80" /> : null}
     </div>
   )
@@ -40,5 +41,5 @@ export function SeasonOrnament() {
 export function HeaderGarland() {
   const { season } = useSeason()
   if (season?.id !== 'christmas' && season?.id !== 'newyear') return null
-  return <LightString className="ih-header-garland pointer-events-none absolute inset-x-0 -bottom-[13px] h-[18px] w-full" count={28} sag={4} />
+  return <Garland className="ih-header-garland pointer-events-none absolute inset-x-0 -bottom-[22px] h-[26px] w-full" />
 }

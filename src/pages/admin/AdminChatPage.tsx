@@ -10,6 +10,7 @@ import { sendChatMessage, signedAttachmentUrls } from '../../lib/chatSend'
 import { supabase } from '../../lib/supabase'
 import { cn } from '../../lib/cn'
 import type { Conversation, Message } from '../../types/database'
+import { ImperialMark } from '../../components/brand/Logo'
 
 type Person = { id: string; full_name: string | null; email: string | null; phone: string | null; avatar_url: string | null }
 type Row = Conversation & { person?: Person }
@@ -212,7 +213,7 @@ export function AdminChatPage() {
           <div className="ih-chat-wall ih-chat-empty hidden h-full place-items-center px-8 text-center md:grid">
             <div className="ih-chat-empty-art">
               <span className="ih-chat-empty-ring" aria-hidden />
-              <img src={`${import.meta.env.BASE_URL}brand/imperial-monogram.png`} alt="" className="ih-float relative h-16 w-16 object-contain" />
+              <ImperialMark className="ih-float relative h-16 w-16 object-contain" />
               <p className="ih-fade-up ih-delay-2 mt-6">{t('chat.emptyPick')}</p>
             </div>
           </div>

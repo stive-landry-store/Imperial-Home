@@ -1019,6 +1019,7 @@ const pack = {
     off: "Desactivado",
     hint: "Cambia con cada temporada y evento",
     cta: "Descubra su residencia ideal",
+    admin: { title: "Temas de temporada", lead: "Elija el tema que ven todos los visitantes. Se aplica en menos de un minuto.", auto: "Automático", off: "Desactivado para todos", offHint: "Ningún tema en el sitio, sea cual sea la fecha", force: "Forzar un tema", calendar: "Hoy según el calendario", today: "Hoy", preview: "Vista previa", saved: "Guardado para todos los visitantes", error: "No se pudo guardar. Solo el superadministrador puede cambiar esto." },
     christmas: { label: "Edición de Navidad", title: "Viva la magia de la Navidad con Imperial Home", text: "Celebre la temporada de calidez, confort y momentos inolvidables en espacios excepcionales." },
     newyear: { label: "Año Nuevo", title: "Reciba el Año Nuevo con estilo", text: "Empiece el año en una residencia elegante, con cada detalle listo para sus celebraciones." },
     valentine: { label: "San Valentín", title: "Una escapada romántica en Imperial Home", text: "Comparta una estancia íntima para dos, pensada para el confort y los momentos inolvidables." },

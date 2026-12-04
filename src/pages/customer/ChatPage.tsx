@@ -13,6 +13,7 @@ import { supabase, isSupabaseConfigured } from '../../lib/supabase'
 import { whatsappUrl } from '../../lib/whatsapp'
 import type { Conversation, Message } from '../../types/database'
 import { cn } from '../../lib/cn'
+import { ImperialMark } from '../../components/brand/Logo'
 
 type Recent = Pick<Message, 'id' | 'conversation_id' | 'body' | 'role' | 'created_at'> & {
   message_attachments?: { id: string }[]
@@ -289,7 +290,7 @@ export function ChatPage() {
           <div className="ih-chat-wall ih-chat-empty hidden h-full place-items-center px-8 text-center md:grid">
             <div className="ih-chat-empty-art">
               <span className="ih-chat-empty-ring" aria-hidden />
-              <img src={`${import.meta.env.BASE_URL}brand/imperial-monogram.png`} alt="" className="ih-float relative h-16 w-16 object-contain" />
+              <ImperialMark className="ih-float relative h-16 w-16 object-contain" />
               <p className="ih-fade-up ih-delay-2 mt-6">{t('chat.emptyPick')}</p>
             </div>
           </div>

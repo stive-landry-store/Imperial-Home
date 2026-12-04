@@ -1019,6 +1019,7 @@ const pack = {
     off: "关闭",
     hint: "随季节和节日变换",
     cta: "发现您的理想居所",
+    admin: { title: "季节主题", lead: "选择所有访客看到的主题。一分钟内生效。", auto: "自动", off: "对所有人关闭", offHint: "无论日期如何，网站都不显示主题", force: "指定主题", calendar: "按日历今天为", today: "今天", preview: "预览", saved: "已为所有访客保存", error: "无法保存。只有超级管理员可以更改此设置。" },
     christmas: { label: "圣诞特别版", title: "与 Imperial Home 共享圣诞的魔力", text: "在非凡的居所中，庆祝这个温暖、舒适、难忘的季节。" },
     newyear: { label: "新年", title: "优雅迎接新年", text: "在精致的居所开启新的一年，每个细节都为您的庆祝准备就绪。" },
     valentine: { label: "情人节", title: "Imperial Home 的浪漫之旅", text: "与爱人共享私密的两人时光，舒适而难忘。" },

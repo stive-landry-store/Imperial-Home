@@ -7,7 +7,24 @@ type Props = {
   variant?: 'photo' | 'mark'
 }
 
-export function ImperialMark({ className = 'h-16 w-auto', markClassName = '', variant = 'photo' }: Props) {
+/**
+ * The monogram. At Christmas it wears a Santa hat wherever it appears; the hat sits on the "I"
+ * and scales with the logo, so one component covers the header, footer, menus, admin and documents.
+ */
+export function ImperialMark(props: Props) {
+  const { season } = useSeason()
+  if (season?.id !== 'christmas') return <MarkArt {...props} />
+  const { className = 'h-16 w-auto' } = props
+  const centered = /\bmx-auto\b/.test(className)
+  return (
+    <span className={`ih-hat-frame relative ${centered ? 'flex w-fit' : 'inline-flex'} ${className}`}>
+      <MarkArt {...props} className="h-full w-auto" />
+      <SantaHat />
+    </span>
+  )
+}
+
+function MarkArt({ className = 'h-16 w-auto', markClassName = '', variant = 'photo' }: Props) {
   if (variant === 'photo') {
     return (
       <img
@@ -67,13 +84,9 @@ export function ImperialWordmark({ light = false, compact = false }: { light?: b
 }
 
 export function ImperialLogo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
-  const { season } = useSeason()
   return (
     <div className="flex items-center gap-3">
-      <span className="ih-hat-frame relative inline-block shrink-0">
-        <ImperialMark className={compact ? 'h-12 w-auto' : 'h-14 w-auto'} />
-        {season?.id === 'christmas' ? <SantaHat /> : null}
-      </span>
+      <ImperialMark className={compact ? 'h-12 w-auto shrink-0' : 'h-14 w-auto shrink-0'} />
       <div>
         <ImperialWordmark light={light} compact={compact} />
         {!compact ? (

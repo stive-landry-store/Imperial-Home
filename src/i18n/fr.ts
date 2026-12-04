@@ -1009,6 +1009,7 @@ export const fr: Messages = {
     off: "Désactivé",
     hint: "Change à chaque saison et événement",
     cta: "Découvrir votre résidence",
+    admin: { title: "Thèmes de saison", lead: "Choisissez le thème que voient tous les visiteurs. Appliqué en moins d’une minute.", auto: "Automatique", off: "Désactivé pour tous", offHint: "Aucun thème sur le site, quelle que soit la date", force: "Forcer un thème", calendar: "Selon le calendrier aujourd’hui", today: "Aujourd’hui", preview: "Aperçu", saved: "Enregistré pour tous les visiteurs", error: "Enregistrement impossible. Seul le super administrateur peut modifier ce réglage." },
     christmas: { label: "Édition de Noël", title: "Vivez la magie de Noël avec Imperial Home", text: "Célébrez la saison de la chaleur, du confort et des moments inoubliables dans des résidences d’exception." },
     newyear: { label: "Nouvel An", title: "Accueillez la nouvelle année avec élégance", text: "Commencez l’année dans une résidence raffinée, où chaque détail est prêt pour vos célébrations." },
     valentine: { label: "Saint-Valentin", title: "Une escapade romantique chez Imperial Home", text: "Offrez-vous un séjour intime à deux, pensé pour le confort et les moments inoubliables." },

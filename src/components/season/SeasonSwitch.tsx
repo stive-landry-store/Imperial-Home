@@ -7,6 +7,7 @@ import { SeasonGlyph } from './Decor'
 export function SeasonSwitch() {
   const { current, enabled, setEnabled } = useSeason()
   const { t } = useTranslation()
+  if (!current) return null
   const label = t(`season.${current.id}.label`)
   return (
     <button
@@ -29,6 +30,7 @@ export function SeasonSwitch() {
 export function SeasonSetting() {
   const { current, enabled, setEnabled } = useSeason()
   const { t } = useTranslation()
+  if (!current) return null
   return (
     <button
       type="button"

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Archive, ArrowLeft, Camera, Pin, Search, X } from 'lucide-react'
 import { chatWhen } from '../../lib/chatText'
 import { cn } from '../../lib/cn'
+import { ImperialMark } from '../brand/Logo'
 
 export type InboxRow = {
   id: string
@@ -39,7 +40,7 @@ function Avatar({
         style={{ width: size, height: size }}
       >
         {mark ? (
-          <img src={`${import.meta.env.BASE_URL}brand/imperial-monogram.png`} alt="" className="h-[62%] w-[62%] object-contain" />
+          <ImperialMark className="h-[62%] w-[62%] object-contain" />
         ) : url ? (
           <img src={url} alt="" className="h-full w-full object-cover" />
         ) : (

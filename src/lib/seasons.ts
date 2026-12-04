@@ -36,6 +36,40 @@ const SEASONS: Record<SeasonId, Season> = {
 
 export const PREVIEW_KEY = 'ih-season-preview'
 export const ENABLED_KEY = 'ih-season'
+/** Last choice of the super administrator, kept so the opening screen knows it before the network answers. */
+export const ADMIN_KEY = 'ih-season-admin'
+
+/** 'auto' follows the calendar, 'off' turns themes off for everyone, an id forces that theme. */
+export type AdminMode = 'auto' | 'off' | SeasonId
+
+export const ALL_SEASON_IDS: SeasonId[] = [...EVENT_IDS, ...SEASON_IDS]
+
+/** When each theme normally runs, for the admin list (day/month). */
+export const SEASON_WINDOWS: Record<SeasonId, string> = {
+  christmas: '01/12 – 30/12',
+  newyear: '31/12 – 07/01',
+  valentine: '07/02 – 14/02',
+  womensday: '01/03 – 08/03',
+  easter: 'Pâques −6 j → +1 j',
+  nationalday: '14/05 – 20/05',
+  summer: '01/07 – 31/08',
+  winter: '08/01 – 19/03',
+  spring: '20/03 – 30/06',
+  autumn: '01/09 – 30/11',
+}
+
+export function readAdminMode(value: unknown): AdminMode {
+  if (value === 'off' || value === 'auto') return value
+  return typeof value === 'string' && seasonById(value) ? (value as SeasonId) : 'auto'
+}
+
+/** The theme to show: a preview link first, then the super administrator's choice, then the calendar. */
+export function resolveSeason(date: Date, admin: AdminMode, preview: Season | null): Season | null {
+  if (preview) return preview
+  if (admin === 'off') return null
+  if (admin !== 'auto') return SEASONS[admin]
+  return seasonFor(date)
+}
 
 /** Easter Sunday (Gregorian, anonymous algorithm). Month is 0-based. */
 export function easterSunday(year: number): Date {

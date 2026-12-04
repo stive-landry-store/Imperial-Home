@@ -16,6 +16,7 @@ import { imperialPlace } from '../../lib/place'
 import { SITE_DESCRIPTION, SITE_ORIGIN, lodgingJsonLd } from '../../lib/seo'
 import { demoHousingSheet } from '../../lib/housingSheet'
 import { SeasonHeroDecor, SeasonOrnament } from '../../components/season/SeasonHero'
+import { SeasonGlyph } from '../../components/season/Decor'
 import { useSeasonHero } from '../../hooks/useSeasonHero'
 
 const bundledHero = `${import.meta.env.BASE_URL}hero-accueil.jpg?v=2`
@@ -92,8 +93,8 @@ export function HomePage() {
           <SeasonHeroDecor />
           <div className="relative z-10 flex min-h-[calc(100svh-17rem)] flex-col justify-end p-5 pb-24 md:min-h-[calc(100svh-8rem)] md:p-12 md:pb-32">
             <div className="max-w-3xl">
-              <p className="ih-fade-up ih-delay-1 mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-md">
-                <span className="ih-live-dot" aria-hidden />
+              <p className="ih-fade-up ih-delay-1 ih-hero-kicker mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-[12px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-md">
+                {seasonal ? <SeasonGlyph id={seasonal.id} className="h-3.5 w-3.5 text-[#f4e4b8]" /> : <span className="ih-live-dot" aria-hidden />}
                 {seasonal?.label ?? t('hero.kicker')}
               </p>
               <h1 className={cn('ih-no-anim font-display font-medium text-white', seasonal ? 'text-[1.85rem] sm:text-[2.3rem] md:max-w-[85%] md:text-6xl' : 'text-[2.25rem] sm:text-[2.6rem] md:text-7xl', 'leading-[1.04]')} aria-label={headline} key={headline}>

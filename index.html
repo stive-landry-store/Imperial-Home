@@ -20,9 +20,19 @@
           if (asked === 'auto') sessionStorage.removeItem('ih-season-preview')
           else if (asked) sessionStorage.setItem('ih-season-preview', asked)
           var preview = sessionStorage.getItem('ih-season-preview')
+          var admin = localStorage.getItem('ih-season-admin') || 'auto'
           var now = new Date()
-          var xmas = preview ? preview === 'christmas' : now.getMonth() === 11 && now.getDate() <= 30
-          if (xmas && localStorage.getItem('ih-season') !== 'off') document.documentElement.classList.add('ih-xmas')
+          var xmas = preview
+            ? preview === 'christmas'
+            : admin === 'auto'
+              ? now.getMonth() === 11 && now.getDate() <= 30
+              : admin === 'christmas'
+          if (xmas && localStorage.getItem('ih-season') !== 'off') {
+            document.documentElement.classList.add('ih-xmas')
+            var wishes = { fr: 'Joyeux Noël', en: 'Merry Christmas', es: 'Feliz Navidad', pt: 'Feliz Natal', de: 'Frohe Weihnachten', ru: 'С Рождеством', zh: '圣诞快乐', ar: 'عيد ميلاد مجيد', ur: 'کرسمس مبارک', hi: 'क्रिसमस की शुभकामनाएँ', bn: 'শুভ বড়দিন' }
+            var code = (lang && known[lang] ? lang : (navigator.language || 'fr').slice(0, 2)).toLowerCase()
+            window.__ihWish = wishes[code] || wishes.en
+          }
         } catch (e) {}
       })()
     </script>
@@ -221,6 +231,40 @@
       #ih-boot .ih-boot-snow i:nth-child(7) { left: 74%; width: 8px; height: 8px; animation-duration: 7s; animation-delay: -1.8s; }
       #ih-boot .ih-boot-snow i:nth-child(8) { left: 84%; width: 4px; height: 4px; animation-duration: 5.6s; animation-delay: -4s; }
       #ih-boot .ih-boot-snow i:nth-child(9) { left: 93%; animation-duration: 6.2s; animation-delay: -2.6s; }
+      #ih-boot .ih-boot-wish {
+        display: none;
+        margin: 26px 0 0;
+        opacity: 0;
+        color: #94702f;
+        font-family: Fraunces, Georgia, serif;
+        font-style: italic;
+        font-size: 22px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+      }
+      #ih-boot .ih-boot-wish::before,
+      #ih-boot .ih-boot-wish::after {
+        content: '';
+        display: inline-block;
+        width: 28px;
+        height: 1px;
+        margin: 0 12px;
+        vertical-align: middle;
+        background: linear-gradient(90deg, transparent, #c29a55, transparent);
+      }
+      html.ih-xmas #ih-boot .ih-boot-wish {
+        display: block;
+      }
+      html.ih-xmas.theme-dark #ih-boot .ih-boot-wish {
+        color: #e2c587;
+      }
+      html.ih-xmas #ih-boot.is-ready .ih-boot-wish {
+        animation: ih-rise 0.9s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      @keyframes ih-rise {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
       @keyframes ih-snow {
         to { transform: translate3d(24px, 105vh, 0); }
       }
@@ -251,6 +295,7 @@
         #ih-boot img, #ih-boot .ih-boot-word, #ih-boot .ih-boot-tag { opacity: 1; transform: none; filter: none; animation: none; }
         #ih-boot .ih-boot-sheen, #ih-boot .ih-boot-snow { display: none !important; }
         html.ih-xmas #ih-boot .ih-boot-hat { opacity: 1; transform: rotate(-14deg); animation: none; }
+        html.ih-xmas #ih-boot .ih-boot-wish { opacity: 1; animation: none; }
       }
     </style>
   </head>
@@ -277,12 +322,15 @@
             <circle cx="179" cy="71" r="5" fill="#fff" opacity="0.8" />
           </svg>
         </div>
+        <p class="ih-boot-wish" id="ih-boot-wish"></p>
       </div>
       <p class="ih-boot-word">Imperial Home</p>
     </div>
     <script>
       var boot = document.getElementById('ih-boot')
       if (boot) boot.classList.add('is-ready')
+      var wish = document.getElementById('ih-boot-wish')
+      if (wish && window.__ihWish) wish.textContent = window.__ihWish
     </script>
     <div id="root"></div>
     <script>

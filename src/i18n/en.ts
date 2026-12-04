@@ -1006,6 +1006,7 @@ export const en = {
     off: "Off",
     hint: "Changes with each season and event",
     cta: "Discover Your Dream Home",
+    admin: { title: "Seasonal themes", lead: "Choose the theme every visitor sees. Changes apply within a minute.", auto: "Automatic", off: "Off for everyone", offHint: "No theme on the site, whatever the date", force: "Force a theme", calendar: "Today by the calendar", today: "Today", preview: "Preview", saved: "Saved for all visitors", error: "Could not save. Only the super administrator can change this." },
     christmas: { label: "Christmas Edition", title: "Experience the Magic of Christmas with Imperial Home", text: "Celebrate the season of warmth, comfort, and unforgettable moments in exceptional living spaces." },
     newyear: { label: "New Year", title: "Welcome the New Year in Style", text: "Begin the year in an elegant home, with every detail ready for your celebrations." },
     valentine: { label: "Valentine's Day", title: "A Romantic Escape at Imperial Home", text: "Share an intimate stay for two, designed for comfort and unforgettable moments." },

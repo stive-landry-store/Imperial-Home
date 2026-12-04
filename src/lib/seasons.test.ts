@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { easterSunday, seasonFor } from './seasons'
+import { easterSunday, readAdminMode, resolveSeason, seasonById, seasonFor } from './seasons'
 
 const on = (y: number, m: number, d: number) => seasonFor(new Date(y, m - 1, d)).id
 
@@ -27,5 +27,15 @@ describe('seasons', () => {
     expect(on(2027, 4, 20)).toBe('spring')
     expect(on(2027, 10, 10)).toBe('autumn')
     expect(on(2027, 11, 30)).toBe('autumn')
+  })
+
+  it('lets the super administrator force or stop a theme', () => {
+    const day = new Date(2027, 6, 10)
+    expect(resolveSeason(day, 'auto', null)?.id).toBe('summer')
+    expect(resolveSeason(day, 'christmas', null)?.id).toBe('christmas')
+    expect(resolveSeason(day, 'off', null)).toBeNull()
+    expect(resolveSeason(day, 'off', seasonById('spring'))?.id).toBe('spring')
+    expect(readAdminMode('nope')).toBe('auto')
+    expect(readAdminMode('easter')).toBe('easter')
   })
 })

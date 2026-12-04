@@ -1019,6 +1019,7 @@ const pack = {
     off: "Aus",
     hint: "Wechselt mit jeder Saison und jedem Anlass",
     cta: "Entdecken Sie Ihr Traumdomizil",
+    admin: { title: "Saison-Designs", lead: "Wählen Sie das Design, das alle Besucher sehen. Gilt innerhalb einer Minute.", auto: "Automatisch", off: "Für alle aus", offHint: "Kein Design auf der Website, egal welches Datum", force: "Design erzwingen", calendar: "Heute laut Kalender", today: "Heute", preview: "Vorschau", saved: "Für alle Besucher gespeichert", error: "Speichern nicht möglich. Nur der Super-Administrator kann dies ändern." },
     christmas: { label: "Weihnachtsedition", title: "Erleben Sie den Zauber von Weihnachten mit Imperial Home", text: "Feiern Sie die Zeit der Wärme, des Komforts und unvergesslicher Momente in außergewöhnlichen Wohnräumen." },
     newyear: { label: "Neujahr", title: "Begrüßen Sie das neue Jahr mit Stil", text: "Beginnen Sie das Jahr in einer eleganten Residenz, in der jedes Detail für Ihre Feier bereit ist." },
     valentine: { label: "Valentinstag", title: "Eine romantische Auszeit bei Imperial Home", text: "Genießen Sie einen Aufenthalt zu zweit, gemacht für Komfort und unvergessliche Momente." },

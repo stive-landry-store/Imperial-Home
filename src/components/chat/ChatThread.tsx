@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, Camera, Check, Copy, CornerUpLeft, ImageIcon, Lif
 import { chatDay } from '../../lib/chatText'
 import { cn } from '../../lib/cn'
 import { ImageLightbox } from '../ui/ImageLightbox'
+import { ImperialMark } from '../brand/Logo'
 
 export type Bubble = {
   id: string
@@ -269,7 +270,7 @@ export function ChatThread({
         <span className="relative shrink-0">
           <span className="ih-chat-avatar grid h-10 w-10 place-items-center overflow-hidden rounded-full">
             {showMark ? (
-              <img src={`${import.meta.env.BASE_URL}brand/imperial-monogram.png`} alt="" className="h-6 w-6 object-contain" />
+              <ImperialMark className="h-6 w-6 object-contain" />
             ) : avatarUrl ? (
               <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
             ) : (

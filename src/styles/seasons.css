@@ -273,3 +273,75 @@ html[data-season] .ih-season-setting-icon {
     display: none !important;
   }
 }
+
+/* ---------------------------------------------------------------- refinements */
+/* Bigger, clearer hat on the small header and menu logos. */
+.ih-header .ih-hat,
+.ih-settings-root .ih-hat,
+footer .ih-hat {
+  width: 66%;
+  left: 0;
+  margin-top: -44%;
+}
+
+/* Hanging baubles swing gently from the top of the hero. */
+.ih-baubles {
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.3));
+  animation: ih-season-in 1.4s ease 0.4s both;
+}
+.ih-bauble {
+  animation: ih-swing 5.5s ease-in-out infinite;
+}
+@keyframes ih-swing {
+  0%, 100% { transform: rotate(3deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+/* Seasonal hero label: gold hairline and deep seasonal glass. */
+html[data-season] .ih-hero-kicker {
+  border-color: rgba(244, 228, 184, 0.55);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--season-a) 55%, transparent), color-mix(in srgb, var(--season-b) 45%, transparent));
+}
+
+/* A thin gold frame around the hero photo during events. */
+html[data-season='christmas'] .ih-hero-frame {
+  box-shadow: inset 0 0 0 1px rgba(244, 228, 184, 0.35), 0 30px 60px -30px rgba(15, 61, 46, 0.45);
+}
+
+/* Admin theme tiles. */
+.ih-season-tile {
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+.ih-season-tile:active {
+  transform: scale(0.98);
+}
+.ih-season-tile-icon {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.ih-season-tile.is-on {
+  border-color: color-mix(in srgb, var(--accent-strong) 70%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--card-bg));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-strong) 16%, transparent);
+}
+.ih-season-tile.is-on .ih-season-tile-icon {
+  color: #fbf7ee;
+  background: linear-gradient(135deg, #0f3d2e, #6d1a2a);
+}
+.ih-season-today {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ih-bauble,
+  .ih-baubles {
+    animation: none !important;
+  }
+}
+@media print {
+  .ih-baubles {
+    display: none !important;
+  }
+}
